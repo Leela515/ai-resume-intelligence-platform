@@ -4,6 +4,8 @@ from app.schemas.job_analysis import (
     JobAnalysisResponse
 )
 from app.services.matcher import analyze_resume_against_job
+from app.services.llm_service import generate_llm_summary
+
 app = FastAPI(
     title="AI Resume Intelligence API",
     description="API for resume-job matching, skill gap analysis and learning roadmap generation.",
@@ -23,5 +25,14 @@ def analyze_job(data: JobAnalysisRequest):
         resume_profile=data.resume_profile,
         job_description=data.job_description
     )
+
+    # Generate LLM summary
+    llm_summary = generate_llm_summary(
+        resume_profile=data.resume_profile,
+        job_description=data.job_description,
+        structured_analysis=result
+    )
+
+    result["summary"] = llm_summary
 
     return JobAnalysisResponse(**result)
