@@ -133,11 +133,6 @@ def analyze_resume_against_job(resume_profile: str, job_description: str) -> dic
     resume_skills = extract_skills(resume_profile)
     jd_skills = extract_skills(job_description)
 
-    print("Resume Text:", normalize_text(resume_profile))
-    print("JD Text:", normalize_text(job_description))
-    print("Resume Skills:", resume_skills)
-    print("JD Skills:", jd_skills)
-
     matched_skills = sorted(set(resume_skills).intersection(set(jd_skills)))
     missing_skills = sorted(set(jd_skills).difference(set(resume_skills)))
     match_score = calculate_match_score(resume_skills, jd_skills)
@@ -177,10 +172,7 @@ def analyze_resume_against_job(resume_profile: str, job_description: str) -> dic
         for skill in missing_skills
     ]
 
-    summary = (
-        f"The resume matches {len(matched_skills)} out of "
-        f"{len(jd_skills)} detected job-required skills."
-    )
+    
 
     return {
         "match_score": match_score,
@@ -190,5 +182,4 @@ def analyze_resume_against_job(resume_profile: str, job_description: str) -> dic
         "ats_keywords": jd_skills,
         "learning_roadmap": learning_roadmap,
         "resume_improvement_suggestions": resume_improvement_suggestions,
-        "summary": summary,
     }

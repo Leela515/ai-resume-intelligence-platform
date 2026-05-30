@@ -1,21 +1,31 @@
 import requests
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL_NAME = "llama3"
+MODEL_NAME = "gemma3:4b"
 
-def generate_llm_summary(
+def generate_career_coach_analysis(
         resume_profile: str,
         job_description: str,
         structured_analysis: dict
 ) -> str:
     prompt = f"""
-You are an AI career analysis assistant.
+You are an expert AI/ML career coach and technical hiring advisor.
 
-Use the structured analysis below to write a clear professional summary.
-Do not invent skills that are not present.
-Be specific and concise.
+Your job is to analyze a candidate's resume against a job description and help them improve their chances of getting shortlisted.
 
-Resume Profile:
+You must:
+- Evaluate how well the resume matches the role.
+- Explain the strongest matching skills.
+- Explain the missing skills and why they matter.
+- Suggest role-specific project ideas based on the missing skills.
+- If the role is AI/ML Engineer, Data Scientist, Applied AI Engineer, or MLOps-related, the project ideas MUST be AI/ML-focused.
+- Connect missing technologies like CI/CD, Kubernetes to AI/ML systems.
+- Recommend what candidate should learn first.
+- Give practical portfolio-focused advice.
+- Do not invent fake experience.
+- Be realistic but encouraging.
+
+Canidate Resume:
 {resume_profile}
 
 Job Description:
@@ -24,11 +34,19 @@ Job Description:
 Structured Analysis:
 {structured_analysis}
 
-Write a 4-6 sentence summary explaining:
-1. Overall match strength
-2. Strongest aligned skills
-3. Main missing skills
-4. What the candidate should improve next
+Write a detailed career coach analysis covering:
+
+1. Overall profile assessment
+2. Strongest matching skills
+3. Important missing skills
+4. Why the missing skills matter for this role
+5. 2-3 strong portfolio project ideas tailored for this role
+6. A prioritised roadmap to improve shortlisting chances
+7. Suggestions to improve the resume for ATS and recruiter screening
+
+Return only the final analysis text.
+Do not use headings like "Here is".
+
 """
     
     payload = {

@@ -19,4 +19,4 @@ class JobAnalysisResponse(BaseModel):
     ats_keywords: List[str]
     learning_roadmap: List[str]
     resume_improvement_suggestions: List[str]
-    summary: str
+    career_coach_analysis: str
