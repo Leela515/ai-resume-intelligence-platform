@@ -1,0 +1,109 @@
+{
+  "name": "resume_intelligence_workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "66155cdc-f109-46b2-98d4-7ee35b739136",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://host.docker.internal:8000/analyze-job",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "resume_profile",
+              "value": "={{ $json.resume_profile }}"
+            },
+            {
+              "name": "job_description",
+              "value": "={{ $json.job_description }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f2048702-1aee-423e-a2a4-acdf0717b29d",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "765b292f-b61c-4f6a-b055-523ba97f1970",
+              "name": "resume_profile",
+              "value": "Python, FastAPI, Docker, RAG, PyTorch",
+              "type": "string"
+            },
+            {
+              "id": "34515f72-427b-48c6-b0b1-750bb8f3d88b",
+              "name": "job_description",
+              "value": "Looking for AI Engineer with Kubernetes, Docker, Python, MLflow, CI/CD and cloud deployment experience",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "2612d19e-0e23-479f-8777-d7e8a99dbcf5",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "1c0c993a-7fb0-4d51-a12e-7316fb60a7e9",
+  "meta": {
+    "instanceId": "216f549223f39a7d5e0fbac9ac14e57f396f6279f8687e50f960fc89ab9571d9"
+  },
+  "id": "4H8xpXhRqVG2foux",
+  "tags": []
+}
